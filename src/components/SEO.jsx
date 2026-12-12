@@ -30,8 +30,8 @@ export default function SEO({
       {/* Geographic Meta Tags for Local SEO */}
       <meta name="geo.region" content="ZA-GT" />
       <meta name="geo.placename" content="Krugersdorp" />
-      <meta name="geo.position" content="-26.1234567;27.7654321" />
-      <meta name="ICBM" content="-26.1234567, 27.7654321" />
+      <meta name="geo.position" content="-26.1130434;27.8112803" />
+      <meta name="ICBM" content="-26.1130434, 27.8112803" />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />

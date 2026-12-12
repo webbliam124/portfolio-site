@@ -1,11 +1,23 @@
-# A&K Upholstery & Blinds - robots.txt
+# A and K Blinds - robots.txt
 # https://aandk.co.za
 
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://aandk.co.za/sitemap.xml
+# Search and AI assistants are welcome to read and cite this site.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
 
-# Crawl-delay (optional, respected by some crawlers)
-Crawl-delay: 1
+Sitemap: https://aandk.co.za/sitemap.xml

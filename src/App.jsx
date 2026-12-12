@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -23,26 +23,26 @@ function ScrollToTop() {
   return null;
 }
 
+// The router is supplied by the caller: BrowserRouter in the browser (main.jsx),
+// StaticRouter when pages are pre-rendered at build time (entry-server.jsx).
 function App() {
   return (
-    <Router>
-      <div className="app">
-        <ScrollToTop />
-        <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/upholstery" element={<Upholstery />} />
-          <Route path="/upholstery/:serviceId" element={<ServiceDetail type="upholstery" />} />
-          <Route path="/blinds" element={<Blinds />} />
-          <Route path="/blinds/:serviceId" element={<ServiceDetail type="blinds" />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-        <Footer />
-        <WhatsAppButton />
-      </div>
-    </Router>
+    <div className="app">
+      <ScrollToTop />
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/upholstery" element={<Upholstery />} />
+        <Route path="/upholstery/:serviceId" element={<ServiceDetail type="upholstery" />} />
+        <Route path="/blinds" element={<Blinds />} />
+        <Route path="/blinds/:serviceId" element={<ServiceDetail type="blinds" />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+      <Footer />
+      <WhatsAppButton />
+    </div>
   );
 }
 

@@ -1,15 +1,25 @@
 const BASE_URL = 'https://aandk.co.za';
 
+// Google Business Profile for the Kenmare showroom. The map link and coordinates come
+// from that listing, so AI assistants and Google tie this site to the same business.
+const GOOGLE_MAPS_URL = 'https://www.google.com/maps/place/?q=place_id:ChIJNWKKciGZlR4RizLhrsyAD-o';
+
 // LocalBusiness schema - used site-wide
 export const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'HomeAndConstructionBusiness',
   '@id': `${BASE_URL}/#business`,
   name: 'A and K Blinds',
+  alternateName: ['A&K Blinds', 'A & K Blinds'],
   description: 'Professional upholstery services and custom blinds manufactured in-house. Serving all of South Africa from our Krugersdorp workshop.',
   url: BASE_URL,
   logo: `${BASE_URL}/logo.png`,
-  image: `${BASE_URL}/images/og-default.jpg`,
+  image: [
+    `${BASE_URL}/images/leather-rolls-thread.jpg`,
+    `${BASE_URL}/images/team-william.jpg`,
+    `${BASE_URL}/images/installing-blinds.jpg`,
+    `${BASE_URL}/images/hands-upholstering-chair.jpg`,
+  ],
   telephone: '+27119554085',
   email: 'sales@aandkblinds.co.za',
   address: {
@@ -22,9 +32,30 @@ export const localBusinessSchema = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: -26.1234567,
-    longitude: 27.7654321,
+    latitude: -26.1130434,
+    longitude: 27.8112803,
   },
+  hasMap: GOOGLE_MAPS_URL,
+  sameAs: [GOOGLE_MAPS_URL],
+  founder: { '@type': 'Person', name: 'William Webb' },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: '+27119554085',
+      email: 'sales@aandkblinds.co.za',
+      areaServed: 'ZA',
+      availableLanguage: ['English'],
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      name: 'WhatsApp',
+      telephone: '+27828592123',
+      url: 'https://wa.me/27828592123',
+      areaServed: 'ZA',
+    },
+  ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
