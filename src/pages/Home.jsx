@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import SEO from '../components/SEO';
@@ -20,7 +21,43 @@ const projects = [
   { id: 6, image: '/images/projects/project-40.jpg', category: 'Upholstery' },
 ];
 
+// Photos of real blinds that open the home page: showroom photos taken on
+// 12 Dec 2026, lightly corrected (light, contrast, sharpening; no AI edits).
+// Each slide has a wide crop for desktop and a tall crop for phones. The first
+// slide is in the pre-rendered HTML; the rest fade in one after another.
+const heroImages = [
+  {
+    wide: '/images/blinds/showroom-blinds-wide.jpg',
+    tall: '/images/blinds/showroom-blinds-tall.jpg',
+    alt: 'Roller, wooden and venetian blinds on display in the A and K Blinds showroom in Krugersdorp',
+  },
+  {
+    wide: '/images/blinds/roller-wood-venetian-wide.jpg',
+    tall: '/images/blinds/venetian-display-tall.jpg',
+    alt: 'White venetian blinds under pendant lights in the A and K Blinds showroom',
+  },
+  {
+    wide: '/images/installing-blinds.jpg',
+    tall: '/images/installing-blinds.jpg',
+    alt: 'Fitting a wooden blind',
+    position: 'center 30%',
+  },
+];
+const HERO_SLIDE_MS = 6000;
+
+function useHeroSlide(count) {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    if (count < 2) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % count), HERO_SLIDE_MS);
+    return () => window.clearInterval(timer);
+  }, [count]);
+  return active;
+}
+
 export default function Home() {
+  const activeHero = useHeroSlide(heroImages.length);
   const homeSchema = combineSchemas(
     localBusinessSchema,
     generateBreadcrumbSchema([{ name: 'Home', url: '/' }])
@@ -48,15 +85,23 @@ export default function Home() {
       {/* Hero Section */}
       <section className="hero">
         <div className="hero__bg">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/images/leather-rolls-thread.jpg"
-          >
-            <source src="/videos/sewing-machine.mp4" type="video/mp4" />
-          </video>
+          {heroImages.map((img, i) => (
+            <picture
+              key={img.wide}
+              className={`hero__slide ${i === activeHero ? 'hero__slide--active' : ''}`}
+            >
+              <source media="(max-width: 768px)" srcSet={img.tall} />
+              <img
+                src={img.wide}
+                alt={i === 0 ? img.alt : ''}
+                aria-hidden={i === 0 ? undefined : true}
+                style={img.position ? { objectPosition: img.position } : undefined}
+                fetchPriority={i === 0 ? 'high' : 'low'}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </picture>
+          ))}
           <div className="hero__overlay"></div>
         </div>
         <div className="hero__content">
